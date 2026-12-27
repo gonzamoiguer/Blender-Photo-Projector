@@ -1,0 +1,16 @@
+schema_version = "1.0.0"
+
+id = "photo_projector"
+version = "3.1.0"
+name = "Photo Projector"
+tagline = "Match photos to a model and project them onto it"
+maintainer = "Gonz"
+website = "https://github.com/gonzamoiguer/Blender-Photo-Projector"
+type = "add-on"
+tags = ["3D View", "Camera", "UV"]
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 Gonz"]
+
+[permissions]
+files = "Load photos from disk"
