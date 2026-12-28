@@ -10,6 +10,8 @@ classes = (
     properties.PHOTO_PROJECTOR_PG_scene,
     photos.PHOTO_PROJECTOR_OT_add,
     photos.PHOTO_PROJECTOR_OT_look,
+    photos.PHOTO_PROJECTOR_OT_replace,
+    photos.PHOTO_PROJECTOR_OT_remove,
     calibrate.PHOTO_PROJECTOR_OT_perspective,
     calibrate.PHOTO_PROJECTOR_OT_match,
     texturing.PHOTO_PROJECTOR_OT_project,

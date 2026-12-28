@@ -8,12 +8,17 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 
-def camera_photo(cam):
+def camera_background(cam):
     if cam and cam.type == "CAMERA":
         for bg in cam.data.background_images:
             if bg.image:
-                return bg.image
+                return bg
     return None
+
+
+def camera_photo(cam):
+    bg = camera_background(cam)
+    return bg.image if bg else None
 
 
 def photo_cameras(scene):

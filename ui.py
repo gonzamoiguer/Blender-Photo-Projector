@@ -3,7 +3,7 @@
 import bpy
 
 from .calibrate import PhotoTool
-from .camera import camera_photo, photo_cameras
+from .camera import camera_background, camera_photo, photo_cameras
 
 
 class PHOTO_PROJECTOR_PT_main(bpy.types.Panel):
@@ -20,8 +20,11 @@ class PHOTO_PROJECTOR_PT_main(bpy.types.Panel):
         col = layout.column(align=True)
         for cam in cams:
             icon = "CHECKMARK" if cam.data.photo_projector.method else "IMAGE_DATA"
-            col.operator("photo_projector.look", text=camera_photo(cam).name, icon=icon,
+            row = col.row(align=True)
+            row.operator("photo_projector.look", text=camera_photo(cam).name, icon=icon,
                          depress=cam == scene.camera).camera = cam.name
+            row.operator("photo_projector.replace", text="", icon="FILE_FOLDER").camera = cam.name
+            row.operator("photo_projector.remove", text="", icon="X").camera = cam.name
         col.enabled = not PhotoTool.running
         row = layout.row()
         row.enabled = not PhotoTool.running
@@ -31,6 +34,11 @@ class PHOTO_PROJECTOR_PT_main(bpy.types.Panel):
         if scene.camera not in cams:
             layout.label(text="Choose a photo", icon="INFO")
             return
+
+        bg = camera_background(scene.camera)
+        col = layout.column(align=True)
+        col.row(align=True).prop(bg, "display_depth", expand=True)
+        col.prop(bg, "alpha", text="Opacity", slider=True)
 
         props = scene.camera.data.photo_projector
         box = layout.box()
